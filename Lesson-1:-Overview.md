@@ -17,25 +17,27 @@ Irregularities are of different types of data.
 
 When we talk about bivariate analysis, it means analyzing 2 variables. Since we know there are numerical and categorical variables, there is a way of analyzing these variables as shown below:
 
-    Numerical vs. Numerical
+3. Numerical vs. Numerical
 
-    1. Scatterplot
-    2. Line plot
-    3. Heatmap for correlation
-    4. Joint plot
-    Categorical vs. Numerical
+3.1. Scatterplot
+3.2. Line plot
+3.3. Heatmap for correlation
+3.4. Joint plot
 
-    1. Bar chart
-    2. Violin plot
-    3. Categorical box plot
-    4.Swarm plot
-    Two Categorical Variables
+4. Categorical vs. Numerical
 
-    1. Bar chart
-    2. Grouped bar chart
-    3. Point plot
+4.1. Bar chart
+4.2. Violin plot
+4.3. Categorical box plot
+4.4. Swarm plot
 
-3. Normalizing and Scaling
+5. Two Categorical Variables
+
+5.1. Bar chart
+5.2. Grouped bar chart
+5.3. Point plot
+
+6. Normalizing and Scaling
 
 Often the variables of the data set are of different scales i.e. one variable is in millions and others in only 100. For e.g. in our data set Income is having values in thousands and age in just two digits. Since the data in these variables are of different scales, it is tough to compare these variables.
 
