@@ -7,4 +7,4 @@ What you should know:
 The basics of python, numpy, and matplotlib
 
 Lets get started.
-Jump to `Lesson 1: Environment Setup`
+Jump to `Lesson 1: Overview`
