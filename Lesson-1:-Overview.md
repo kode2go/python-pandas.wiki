@@ -20,21 +20,29 @@ When we talk about bivariate analysis, it means analyzing 2 variables. Since we 
 3. Numerical vs. Numerical
 
 3.1. Scatterplot
+
 3.2. Line plot
+
 3.3. Heatmap for correlation
+
 3.4. Joint plot
 
 4. Categorical vs. Numerical
 
 4.1. Bar chart
+
 4.2. Violin plot
+
 4.3. Categorical box plot
+
 4.4. Swarm plot
 
 5. Two Categorical Variables
 
 5.1. Bar chart
+
 5.2. Grouped bar chart
+
 5.3. Point plot
 
 6. Normalizing and Scaling
