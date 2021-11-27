@@ -1,5 +1,8 @@
 Welcome to the python-pandas wiki!
 
+![image](https://user-images.githubusercontent.com/29664888/143669945-f1c732b2-38ce-4086-acc3-0497ba2e220d.png)
+
+
 What you will learn:
 
 Practical applications of pandas. This focuses on data handling, data analytics, and exploratory data analysis (EDA)
