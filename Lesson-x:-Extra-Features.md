@@ -69,3 +69,63 @@ text_file = open("index.html", "w")
 text_file.write(df_html)
 text_file.close()
 ```
+
+# Reorder Columns:
+
+```python
+# -*- coding: utf-8 -*-
+"""
+Created on Fri Aug 20 16:30:54 2021
+
+@author: BBarsch
+"""
+
+import pandas as pd
+import numpy as np
+import seaborn as sns
+import matplotlib.pyplot as plt
+
+from scipy import stats
+
+
+dataFrame = pd.read_csv("dataext.csv",skiprows=2)
+
+# # Index(['customerid', 'age', 'salary', 'balance', 'marital', 'jobedu',
+# #        'targeted', 'default', 'housing', 'loan', 'contact', 'day', 'month',
+# #        'duration', 'campaign', 'pdays', 'previous', 'poutcome', 'response'],
+# #       dtype='object')
+
+dataFrame.drop('customerid', axis=1, inplace=True)
+dataFrame['job'] = dataFrame["jobedu"].apply(lambda x: x.split(",")[0])
+dataFrame['education'] = dataFrame["jobedu"].apply(lambda x: x.split(",")[1])
+dataFrame.drop('jobedu', axis=1, inplace=True)
+
+firstColumn = dataFrame.pop('salary')
+dataFrame.insert(0,'salary',firstColumn)
+
+jobColumn = dataFrame.pop('job')
+dataFrame.insert(1,'job',jobColumn)
+
+# dataFrame.job.value_counts(normalize=True).plot.barh()
+# plt.show()
+
+# print(dataFrame.salary.describe())
+# https://towardsdatascience.com/ways-to-detect-and-remove-the-outliers-404d16608dba
+# https://www.kite.com/python/answers/how-to-remove-outliers-from-a-pandas-dataframe-in-python
+print(dataFrame.groupby('response')['salary'].mean())
+
+z = list(np.abs(stats.zscore(dataFrame['salary'])))
+
+Q1 = dataFrame['salary'].quantile(0.25)
+Q3 = dataFrame['salary'].quantile(0.75)
+Q11 = dataFrame.quantile(0.25)
+Q33 = dataFrame.quantile(0.75)
+IQR = Q33 - Q11
+print(IQR)
+
+# dataFrame = dataFrame[(z<1).all(axis=1)]
+
+
+
+
+```
