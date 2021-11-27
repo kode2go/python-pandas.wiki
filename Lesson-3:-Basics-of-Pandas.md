@@ -95,7 +95,7 @@ freq       1   1          1
 ## Reordering Columns
 
 #https://towardsdatascience.com/reordering-pandas-dataframe-columns-thumbs-down-on-standard-solutions-1ff0bc2941d5
-
+```python
 import pandas as pd# Write some example data
 df = pd.DataFrame({'A':['Al','Myke','Lovie','Dash'], 
                    'B': [6,7,6,6],
@@ -115,9 +115,11 @@ DColumn = df2.pop('D')
 df2.insert(0,'D',DColumn)
 
 print(df2)
+```
 
 ## Remove Outliers
 
+```python
 from scipy import stats
 import numpy as np
 
@@ -137,6 +139,7 @@ for index, i in enumerate(mylist):
 print(mylist)
 mylist2 = [100,110,125,95,115,5,10,100,51,105,10]
 
+
 # https://www.kite.com/python/answers/how-to-remove-outliers-from-a-pandas-dataframe-in-python
 
 z_scores = np.abs(stats.zscore(mylist2))
@@ -145,7 +148,7 @@ filt_ent = z_scores < 1.5
     
 
 print(filt_ent)
-
+```
 
 
 Ref: https://pandas.pydata.org/
