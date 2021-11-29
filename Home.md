@@ -18,3 +18,9 @@ We are using Windows Powershell and Spyder as our IDE or development environment
 Lets get started:
 
 Jump to `Lesson 1: Overview`
+
+Ref: 
+
+https://www.w3schools.com/python/python_ml_getting_started.asp
+
+https://pandas.pydata.org/
