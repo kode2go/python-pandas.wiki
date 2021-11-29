@@ -72,7 +72,7 @@ When we talk about bivariate analysis, it means analyzing 2 variables. Since we 
 
 5.3. Point plot
 
-# 6. Normalizing and Scaling
+## 6. Normalizing and Scaling
 
 Often the variables of the data set are of different scales i.e. one variable is in millions and others in only 100. For e.g. in our data set Income is having values in thousands and age in just two digits. Since the data in these variables are of different scales, it is tough to compare these variables.
 
