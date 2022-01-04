@@ -1,5 +1,7 @@
 # Basics
 
+https://www.datacamp.com/community/blog/python-pandas-cheat-sheet?utm_medium=email&utm_source=customerio&utm_campaign=dec_flash_2
+
 ## Creating a data frame and creating row header in Python itself
 
 ```python
