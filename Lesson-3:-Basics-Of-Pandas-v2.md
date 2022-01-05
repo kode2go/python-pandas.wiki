@@ -1,5 +1,15 @@
 # Basics
 
+Now the we learnt to do most of the excel functions in Python using the following as a reference:
+
+![image](https://user-images.githubusercontent.com/29664888/146557310-bc6f8f6e-88c9-443c-b6e0-f0dcfec8e062.png) 
+
+However, we were not able to do the following yet:
+
+![image](https://user-images.githubusercontent.com/29664888/146557001-46f31b86-a0ef-4305-aa6c-10c8bc689bce.png)
+
+We could have used a combination of for loops and conditional statements but it will just become messy! It is time to learn the proper way to do things for data science. That is to use a Python library called Pandas that has many modules ideal for data science.
+
 https://www.datacamp.com/community/blog/python-pandas-cheat-sheet?utm_medium=email&utm_source=customerio&utm_campaign=dec_flash_2
 
 ## Creating a data frame and creating row header in Python itself
