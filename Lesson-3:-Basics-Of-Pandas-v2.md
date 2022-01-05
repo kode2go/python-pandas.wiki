@@ -10,6 +10,53 @@ However, we were not able to do the following yet:
 
 We could have used a combination of for loops and conditional statements but it will just become messy! It is time to learn the proper way to do things for data science. That is to use a Python library called Pandas that has many modules ideal for data science.
 
+To use Pandas we need to import it as using `import pandas as pd`. The `as pd` part is a just an alias we will use. Next, we need to store our lists into a new data type, that is similar to a `Dictionary` but far more versatile, this is called a `DataFrame` and its unique to Pandas. This is done as follows:
+
+```python
+import pandas as pd
+
+index=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+age=[39, 25, 29, 46, 22, 35, 22, 49, 30, 40, 30]
+gender = ["M","M","F","M","F","F","F","M","M","F","M"]
+country = ["South Africa","Botswana","South Africa","South Africa","Kenya","Mozambique","Lesotho","Kenya","Kenya","Egypt","Sudan"]
+
+group_list = [index,age,gender,country]
+
+
+mydf = pd.DataFrame(group_list)
+
+# transpose of dataframe
+mydf = mydf.transpose()
+
+# specifying column names
+mydf.columns = ['Index', 'Age', 'Gender','Country']
+
+mydf.drop(['Index'],inplace=True,axis=1)
+# mydf.drop(columns=['Index'])
+# or set Index as dccv.set_index('PIN',inplace=True)
+
+print(mydf)
+
+"""
+The describe(), max, head method provides a quick overview of the DataFrame.
+
+"""
+print(mydf.info())
+
+mydf['Age'] = mydf['Age'].astype(int)
+
+print(mydf.info())
+
+print(mydf.describe())
+
+print(mydf.describe(include='all'))
+
+print(mydf["Age"].describe())
+
+print(mydf.head(5))
+```
+
+
 https://www.datacamp.com/community/blog/python-pandas-cheat-sheet?utm_medium=email&utm_source=customerio&utm_campaign=dec_flash_2
 
 ## Creating a data frame and creating row header in Python itself
