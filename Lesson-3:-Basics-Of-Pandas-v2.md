@@ -10,7 +10,7 @@ However, we were not able to do the following yet:
 
 We could have used a combination of for loops and conditional statements but it will just become messy! It is time to learn the proper way to do things for data science. That is to use a Python library called Pandas that has many modules ideal for data science.
 
-To use Pandas we need to import it as using `import pandas as pd`. The `as pd` part is a just an alias we will use. Next, we need to store our lists into a new data type, that is similar to a `Dictionary` but far more versatile, this is called a `DataFrame` and its unique to Pandas. This is done as follows:
+To use Pandas we need to import it as using `import pandas as pd`. The `as pd` part is a just an alias we will use. Next, we need to store our data into a new data type, that is similar to a `Dictionary` but far more versatile, this is called a `DataFrame` and its unique to Pandas. This is done done in two ways. The first uses a grouped lists and the second uses a dictionary:
 
 ```python
 import pandas as pd
@@ -22,38 +22,57 @@ country = ["South Africa","Botswana","South Africa","South Africa","Kenya","Moza
 
 group_list = [index,age,gender,country]
 
-
-mydf = pd.DataFrame(group_list)
+df_list = pd.DataFrame(group_list)
 
 # transpose of dataframe
-mydf = mydf.transpose()
+df_list = df_list.transpose()
 
 # specifying column names
-mydf.columns = ['Index', 'Age', 'Gender','Country']
+df_list.columns = ['Index', 'Age', 'Gender','Country']
 
-mydf.drop(['Index'],inplace=True,axis=1)
-# mydf.drop(columns=['Index'])
-# or set Index as dccv.set_index('PIN',inplace=True)
+print("Dataframe from grouped lists:")
+print(df_list)
 
-print(mydf)
+# Using a dictionary
 
-"""
-The describe(), max, head method provides a quick overview of the DataFrame.
+dataset = {'Index': index, 'Age': age,'Gender': gender,'Country':country}
 
-"""
-print(mydf.info())
+df = pd.DataFrame.from_dict(dataset)
+df.drop(['Index'],inplace=True,axis=1)
 
-mydf['Age'] = mydf['Age'].astype(int)
+print("Dataframe from dictionary:")
+print(df)
+```
 
-print(mydf.info())
+Output:
 
-print(mydf.describe())
-
-print(mydf.describe(include='all'))
-
-print(mydf["Age"].describe())
-
-print(mydf.head(5))
+```
+Dataframe from grouped lists
+   Index Age Gender       Country
+0      0  39      M  South Africa
+1      1  25      M      Botswana
+2      2  29      F  South Africa
+3      3  46      M  South Africa
+4      4  22      F         Kenya
+5      5  35      F    Mozambique
+6      6  22      F       Lesotho
+7      7  49      M         Kenya
+8      8  30      M         Kenya
+9      9  40      F         Egypt
+10    10  30      M         Sudan
+Dataframe from dictionary
+    Index  Age Gender       Country
+0       0   39      M  South Africa
+1       1   25      M      Botswana
+2       2   29      F  South Africa
+3       3   46      M  South Africa
+4       4   22      F         Kenya
+5       5   35      F    Mozambique
+6       6   22      F       Lesotho
+7       7   49      M         Kenya
+8       8   30      M         Kenya
+9       9   40      F         Egypt
+10     10   30      M         Sudan
 ```
 
 
