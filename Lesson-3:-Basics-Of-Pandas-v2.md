@@ -419,3 +419,59 @@ country_column = df2.pop('Country')
 df2.insert(0,'Country',country_column )
 ```
 
+## Sorting and Grouping:
+
+If we want to sort the `Age` column ascending order we can do it with:
+```python
+print(df.sort_values(by="Age"))
+```
+
+Output
+```
+    Age Gender       Country
+4    22      F         Kenya
+6    22      F       Lesotho
+1    25      M      Botswana
+2    29      F  South Africa
+8    30      M         Kenya
+10   30      M         Sudan
+5    35      F    Mozambique
+0    39      M  South Africa
+9    40      F         Egypt
+3    46      M  South Africa
+7    49      M         Kenya
+```
+
+If we want to group the men and women by the their mean age:
+
+```python
+print(df.groupby("Gender")[["Age","Gender"]].mean())
+```
+
+Output
+```
+         Age
+Gender      
+F       29.6
+M       36.5
+```
+
+Or country by the mean age:
+
+```python
+print(df.groupby("Country")["Age"].mean())
+```
+
+Output:
+```
+Country
+Botswana        25.000000
+Egypt           40.000000
+Kenya           33.666667
+Lesotho         22.000000
+Mozambique      35.000000
+South Africa    38.000000
+Sudan           30.000000
+Name: Age, dtype: float64
+```
+
