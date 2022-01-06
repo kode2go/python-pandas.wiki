@@ -407,116 +407,15 @@ Output:
 
 https://www.datacamp.com/community/blog/python-pandas-cheat-sheet?utm_medium=email&utm_source=customerio&utm_campaign=dec_flash_2
 
-## Creating a data frame and creating row header in Python itself
-
-```python
-# pandas package is required
-import pandas as pd
-  
-# declaring a data frame  with three rowsand three columns
-data = [['Mallika', 23, 'Student'], [
-    'Yash', 25, 'Tutor'], ['Abc', 14, 'Clerk']]
-  
-# creating a pandas data frame
-data_frame = pd.DataFrame(data, columns=['Name', 'Age', 'Profession'])
-  
-# printing data frame
-print("Data frame")
-print(data_frame)
-  
-# printing row header
-print("Row header")
-  
-print(list(data_frame.columns))
-```
-
-Print a column of all data with header:
-
-`data_frame['Name']`
-
-Change specific value:
-
-List header names:
-
-`list(data_frame.columns)`
-
-For loop of column values:
-
-```python
-for i in range(0,3):
-    print(data_frame.iloc[i,0])
-Name
-John
-Dave
-
-```
-
-Length of df:
-
-```python
-data_frame.shape[0]
-Out: 4
-
-len(data_frame.index)
-Out: 4
-
-```
 
 ## Reordering Columns
 
-#https://towardsdatascience.com/reordering-pandas-dataframe-columns-thumbs-down-on-standard-solutions-1ff0bc2941d5
 ```python
-import pandas as pd# Write some example data
-df = pd.DataFrame({'A':['Al','Myke','Lovie','Dash'], 
-                   'B': [6,7,6,6],
-                   'C':['Ogna','Hayes','Stoltz','Edens'],
-                   'D':['A+','A-','B','C'],
-                   'E':['Green','Red','Blue','Yellow'],
-                   'F':['Coins','Stamps','Coins','Cards']})
-                   
-print(df)
+# Method 1: Copy DataFrame to another with columns in desired order
+df2 = df[['Gender','Age','Country']]
 
-# Reset DataFrame with columns in desired order
-df2 = df[['F','D','A','C','E','B']]
-print(df2)
-
-# Pop and insert method
-DColumn = df2.pop('D')
-df2.insert(0,'D',DColumn)
-
-print(df2)
+# Method 2: Pop and insert method
+country_column = df2.pop('Country')
+df2.insert(0,'Country',country_column )
 ```
 
-## Remove Outliers
-
-```python
-from scipy import stats
-import numpy as np
-
-mylist = [100,110,125,95,115,5,10,100,51,105,10]
-print(mylist)
-z = stats.zscore(mylist)
-print(z)
-z = list(np.abs(stats.zscore(mylist)))
-thresh = 2
-# print(np.where(z > 2))
-for index, i in enumerate(mylist):
-    if z[index] > 3:
-        print(index)
-        mylist.remove(3)
-    print(index)
-
-print(mylist)
-mylist2 = [100,110,125,95,115,5,10,100,51,105,10]
-
-
-# https://www.kite.com/python/answers/how-to-remove-outliers-from-a-pandas-dataframe-in-python
-
-z_scores = np.abs(stats.zscore(mylist2))
-filt_ent = z_scores < 1.5
-      
-print(filt_ent)
-```
-
-
-Ref: https://pandas.pydata.org/
