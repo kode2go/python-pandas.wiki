@@ -75,7 +75,7 @@ Dataframe from dictionary
 10     10   30      M         Sudan
 ```
 
-So you can see we get the identical layout as we got with excel. You would have noticed that using the `Dictionary` approach was far quicker so we will use that in future.
+So you can see we get the identical layout as we got with excel. You would have noticed that using the `Dictionary` approach was far quicker so we will use that in future. Also, doing it with a grouped lists requires us to do some extra processing of the data like transposing the data and convert the `Age` column back to integers.
 
 Now you would have noticed that `Pandas` generates an index for us already so the `Index` column is redundant. So there are two ways to deal with this. The first is to remove it by just adding the following to the code:
 
@@ -107,12 +107,212 @@ You see I used `df.drop()`. The `drop()` part is known as a method that can appl
 This comes up a lot. So let us tackle this here. By default axis=0 for most methods and functions. So axis=0 will perform the action along the rows (namely, index in pandas), and axis=1 along the columns. For added clarity, one may choose to specify axis='index' (instead of axis=0) or axis='columns' (instead of axis=1).
 
 So:
-    Axis 0 will act on all the ROWS in each COLUMN
-    Axis 1 will act on all the COLUMNS in each ROW
+* Axis 0 will act on all the ROWS in each COLUMN
+* Axis 1 will act on all the COLUMNS in each ROW
 
 To visualize it better:
 
 ![image](https://user-images.githubusercontent.com/29664888/148341204-efb21d9c-8289-43e4-8483-c8e1a7ee7913.png)
+
+# Exploratory Data Analysis (EDA)
+
+Ok great so now that we have a Dataframe, what do we do with it? The most important thing to do is to first analyze the data using the `info()` method as follows:
+
+```python
+print(df.info())
+```
+
+Output:
+```
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 11 entries, 0 to 10
+Data columns (total 3 columns):
+ #   Column   Non-Null Count  Dtype 
+---  ------   --------------  ----- 
+ 0   Age      11 non-null     int64 
+ 1   Gender   11 non-null     object
+ 2   Country  11 non-null     object
+dtypes: int64(1), object(2)
+memory usage: 392.0+ bytes
+None
+```
+
+Most important is to notice that all the data is there in the correct format. Notice the `Dtype` column shows `int64` and `object`. As you probably might remember from previous lessons `int` and `int64` refers to integer data types. The `object` data type refers to strings.
+
+The next analysis to do is to do a us the `describe()` method:
+
+```python
+print(df.describe(include='all'))
+```
+
+Output:
+```
+              Age Gender       Country
+count   11.000000     11            11
+unique        NaN      2             7
+top           NaN      M  South Africa
+freq          NaN      6             3
+mean    33.363636    NaN           NaN
+std      9.233339    NaN           NaN
+min     22.000000    NaN           NaN
+25%     27.000000    NaN           NaN
+50%     30.000000    NaN           NaN
+75%     39.500000    NaN           NaN
+max     49.000000    NaN           NaN
+```
+
+You can leave out the `include=all` part and you will only get statistics on the `Age` column as it can only perform mean, std, min and so on on numeric data. So by default `Pandas` works out for you some statistics with just one command. You can specify a column with `print(df["Age"].describe())` for example.
+
+## Adding an extra column
+
+Just like you can drop columns you can also add them by doing the following:
+
+```python
+index2=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+
+df["Index2"] = index2
+``` 
+
+## Accessing Specific Data
+
+If we only want to access the `Age` column we can do the following (note the extra double brackets!):
+
+```python
+print(df[["Age"]])
+```
+
+Output:
+```
+    Age
+0    39
+1    25
+2    29
+3    46
+4    22
+5    35
+6    22
+7    49
+8    30
+9    40
+10   30
+```
+
+To access multiple columns use the following:
+
+```python
+print(df[["Age","Gender","Country"]])
+```
+Output
+```
+    Age Gender       Country
+0    39      M  South Africa
+1    25      M      Botswana
+2    29      F  South Africa
+3    46      M  South Africa
+4    22      F         Kenya
+5    35      F    Mozambique
+6    22      F       Lesotho
+7    49      M         Kenya
+8    30      M         Kenya
+9    40      F         Egypt
+10   30      M         Sudan
+```
+
+Now to access a certain range for we do the following:
+
+```python
+print(df[["Age","Gender","Country"]][0:5
+```
+
+Output
+```
+   Age Gender       Country
+0   39      M  South Africa
+1   25      M      Botswana
+2   29      F  South Africa
+3   46      M  South Africa
+4   22      F         Kenya
+```
+
+## Filtering Data
+
+Now let us filter the data so that we only what people that are above the age of 35:
+
+```python
+filter_age_gt_35 = df["Age"] > 35
+
+print(filter_age_gt_35)
+
+print(df[filter_age_gt_35])
+```
+
+Ouptut
+```
+0      True
+1     False
+2     False
+3      True
+4     False
+5     False
+6     False
+7      True
+8     False
+9      True
+10    False
+Name: Age, dtype: bool
+   Age Gender       Country
+0   39      M  South Africa
+3   46      M  South Africa
+7   49      M         Kenya
+9   40      F         Egypt
+```
+
+So we first created a filter variable that filters the entire dataframe when `Age` is greater than 35 which gives a single column or series of Boolean (True/False) data. Then we apply it to the same dataframe and get our result.
+
+Now what if we want to see people above the age of 30, who are male and are from South Africa:
+
+```python
+filter_gt_35_M_SA = (df["Age"] > 35) & (df["Gender"] == "M") & (df["Country"] == "South Africa")
+
+print(df[filter_gt_35_M_SA])
+
+```
+
+Output
+```
+   Age Gender       Country
+0   39      M  South Africa
+3   46      M  South Africa
+```
+
+Which was the same as the excel filter function. Note, the only new feature we added was to have more conditions. To do that we just use the ampersand symbol `&` for each new condition with brackets `()`.  
+
+## Plotting
+
+If we want to plot the `Age` column like we did in excel we use:
+
+```python
+ax = df["Age"].plot.hist(bins=2)
+```
+
+Output:
+
+![image](https://user-images.githubusercontent.com/29664888/148354797-2f250e5c-df30-406a-958f-278085e1043e.png)
+
+
+And to add some features to the plot:
+
+```python
+ax = df["Age"].plot.hist(bins=2)
+ax.set_title("Age Distribution")
+ax.set_xlabel('Age')
+ax.set_ylabel('Frequency')
+ax.grid()
+```
+
+Output:
+![image](https://user-images.githubusercontent.com/29664888/148354947-89ec8b41-0c22-4076-97be-3fa2fa55ebaf.png)
+
 
 
 https://www.datacamp.com/community/blog/python-pandas-cheat-sheet?utm_medium=email&utm_source=customerio&utm_campaign=dec_flash_2
