@@ -163,7 +163,7 @@ max     49.000000    NaN           NaN
 
 You can leave out the `include=all` part and you will only get statistics on the `Age` column as it can only perform mean, std, min and so on on numeric data. So by default `Pandas` works out for you some statistics with just one command. You can specify a column with `print(df["Age"].describe())` for example.
 
-## Adding an extra column
+## Adding And Editing Data
 
 Just like you can drop columns you can also add them by doing the following:
 
@@ -173,6 +173,26 @@ index2=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 df["Index2"] = index2
 ``` 
 
+To modify any data you can do that as follows:
+```python
+df["Age"][0]=100
+print(df[["Age"]])
+```
+Output
+```
+    Age
+0   100
+1    25
+2    29
+3    46
+4    22
+5    35
+6    22
+7    49
+8    30
+9    40
+10   30
+```
 ## Accessing Specific Data
 
 If we only want to access the `Age` column we can do the following (note the extra double brackets!):
@@ -221,7 +241,7 @@ Output
 Now to access a certain range for we do the following:
 
 ```python
-print(df[["Age","Gender","Country"]][0:5
+print(df[["Age","Gender","Country"]][0:5])
 ```
 
 Output
