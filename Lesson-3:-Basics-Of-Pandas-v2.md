@@ -173,9 +173,9 @@ index2=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 df["Index2"] = index2
 ``` 
 
-To modify any data you can do that as follows:
+To modify any data you can do that with `loc()` or `at()` as follows:
 ```python
-df["Age"][0]=100
+df.at[0,"Age"]=100
 print(df[["Age"]])
 ```
 Output
@@ -193,6 +193,21 @@ Output
 9    40
 10   30
 ```
+
+Note that this will not edit the original data set only a copy that you are working with.
+
+To change the original data you would need:
+```python
+df["Age"][0]=100
+print(df[["Age"]])
+```
+
+But this can cause warning to pop up. It would be better to create a copy of the dataframe and then edit it:
+
+See this link for more info: 
+https://stackoverflow.com/questions/20625582/how-to-deal-with-settingwithcopywarning-in-pandas
+https://www.dataquest.io/blog/settingwithcopywarning/
+
 ## Accessing Specific Data
 
 If we only want to access the `Age` column we can do the following (note the extra double brackets!):
@@ -421,33 +436,9 @@ Print a column of all data with header:
 
 Change specific value:
 
-`df.at[0,’Age']= 20 `
-
-or
-
-`df.at[0,df.column[1]]= 20 `
-
 List header names:
 
-`  list(data_frame.columns)`
-
-Get info of data frame: 
-
- ` data_frame.info`
-
-Print rows at index 0,1,2:
-
-`  data_frame.loc[[0,1,2]]`
-
-Print row at index 1:
-
- ` data_frame.loc[1]`
-
-Print specific value:
-
-`print(data_frame.iloc[0,0])`
-
-`Out[42]: 'Name'`
+`list(data_frame.columns)`
 
 For loop of column values:
 
@@ -468,19 +459,6 @@ Out: 4
 
 len(data_frame.index)
 Out: 4
-
-```
-
-## Stats
-
-```python
-print(data_frame.describe())
-Out: 
-        Name Age Profession
-count      4   4          4
-unique     4   4          4
-top     John  23      Clerk
-freq       1   1          1
 
 ```
 
@@ -537,8 +515,6 @@ mylist2 = [100,110,125,95,115,5,10,100,51,105,10]
 z_scores = np.abs(stats.zscore(mylist2))
 filt_ent = z_scores < 1.5
       
-    
-
 print(filt_ent)
 ```
 
