@@ -287,6 +287,60 @@ Name: Age, dtype: bool
 9   40      F         Egypt
 ```
 
+Now what if you only want to see columns `Age` and `Gender`. There are a few ways. The first is to save a new dataframe with the filtered data:
+
+```python
+above_35_df = df[filter_age_gt_35]
+
+print(above_35_df[["Age","Gender"]])
+
+```
+
+Output:
+
+```
+   Age Gender
+0   39      M
+3   46      M
+7   49      M
+9   40      F
+```
+
+Or do it in one line without saving a new dataframe you can use the `loc()` method:
+
+```python
+print(df.loc[filter_age_gt_35,["Age","Gender"]])
+```
+
+Output:
+```
+   Age Gender
+0   39      M
+3   46      M
+7   49      M
+9   40      F
+```
+
+The `loc()` method is quite useful as it gives you direct access to specific rows or columns based on their labels. Then there is also a similar method called `iloc()` which allows you to access data based on the index ranges. 
+
+Both `loc` and `iloc` allow input to be a single value. We can use the following syntax for data selection:
+
+* loc[row_label, column_label]
+* iloc[row_position, column_position]
+
+```python
+print(df.loc[1]["Age"])
+print(df.iloc[1][0])
+```
+
+Output:
+```
+25
+25
+```
+
+### Filtering With Multiple Conditions
+
 So we first created a filter variable that filters the entire dataframe when `Age` is greater than 35 which gives a single column or series of Boolean (True/False) data. Then we apply it to the same dataframe and get our result.
 
 Now what if we want to see people above the age of 30, who are male and are from South Africa:
@@ -331,7 +385,8 @@ ax.grid()
 ```
 
 Output:
-![image](https://user-images.githubusercontent.com/29664888/148354947-89ec8b41-0c22-4076-97be-3fa2fa55ebaf.png)
+
+<img src="https://user-images.githubusercontent.com/29664888/148354947-89ec8b41-0c22-4076-97be-3fa2fa55ebaf.png" width="640" height="480">
 
 
 
