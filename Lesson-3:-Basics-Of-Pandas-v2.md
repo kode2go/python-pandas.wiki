@@ -75,6 +75,45 @@ Dataframe from dictionary
 10     10   30      M         Sudan
 ```
 
+So you can see we get the identical layout as we got with excel. You would have noticed that using the `Dictionary` approach was far quicker so we will use that in future.
+
+Now you would have noticed that `Pandas` generates an index for us already so the `Index` column is redundant. So there are two ways to deal with this. The first is to remove it by just adding the following to the code:
+
+```python
+df.drop(['Index'],inplace=True,axis=1)
+```
+
+Output:
+
+```
+    Age Gender       Country
+0    39      M  South Africa
+1    25      M      Botswana
+2    29      F  South Africa
+3    46      M  South Africa
+4    22      F         Kenya
+5    35      F    Mozambique
+6    22      F       Lesotho
+7    49      M         Kenya
+8    30      M         Kenya
+9    40      F         Egypt
+10   30      M         Sudan
+```
+
+You see I used `df.drop()`. The `drop()` part is known as a method that can applied to the `df` dataframe. Note that anytime in `Python` when you see a dataframe with a dot `.` followed by some text followed by brackets `()` it is known as a method. So what is the `drop()` method doing. It has three parameters that it uses. The first specifies what column it should drop, here it is `Index`, secondly it specifies if you want to make the changes permanent to the original dataframe with `inplace=True`, lastly it specifies if you want to remove a row (axis=0) or column (axis=1).
+
+### More on axis=0 vs axis=1:
+
+This comes up a lot. So let us tackle this here. By default axis=0 for most methods and functions. So axis=0 will perform the action along the rows (namely, index in pandas), and axis=1 along the columns. For added clarity, one may choose to specify axis='index' (instead of axis=0) or axis='columns' (instead of axis=1).
+
+So:
+    Axis 0 will act on all the ROWS in each COLUMN
+    Axis 1 will act on all the COLUMNS in each ROW
+
+To visualize it better:
+
+![image](https://user-images.githubusercontent.com/29664888/148341204-efb21d9c-8289-43e4-8483-c8e1a7ee7913.png)
+
 
 https://www.datacamp.com/community/blog/python-pandas-cheat-sheet?utm_medium=email&utm_source=customerio&utm_campaign=dec_flash_2
 
