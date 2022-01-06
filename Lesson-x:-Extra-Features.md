@@ -1,3 +1,37 @@
+# Remove Outliers
+
+```python
+from scipy import stats
+import numpy as np
+
+mylist = [100,110,125,95,115,5,10,100,51,105,10]
+print(mylist)
+z = stats.zscore(mylist)
+print(z)
+z = list(np.abs(stats.zscore(mylist)))
+thresh = 2
+# print(np.where(z > 2))
+for index, i in enumerate(mylist):
+    if z[index] > 3:
+        print(index)
+        mylist.remove(3)
+    print(index)
+
+print(mylist)
+mylist2 = [100,110,125,95,115,5,10,100,51,105,10]
+
+
+# https://www.kite.com/python/answers/how-to-remove-outliers-from-a-pandas-dataframe-in-python
+
+z_scores = np.abs(stats.zscore(mylist2))
+filt_ent = z_scores < 1.5
+      
+print(filt_ent)
+```
+
+
+Ref: https://pandas.pydata.org/
+
 # DataFrame to HTML Table
 
 ```python
